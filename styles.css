@@ -388,37 +388,35 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .illus .pt-obs.pt-lo { fill: var(--m-fiml); stroke: var(--bg-alt); }
 .illus .pt-miss { fill: var(--bg-alt); stroke: var(--m-bcov); }
 .illus .ann { fill: none; stroke: var(--text-2); stroke-width: 1.2; }
-.chart-legend .ln { width: 18px; height: 0; border-top: 2px solid var(--text-2); display: inline-block; }
-.chart-legend .ln-miss { border-top-style: dashed; }
 
-/* EMA project */
-.illus .ema-p { fill: var(--m-fiml); }
-.illus .ema-d { fill: var(--m-bcov); }
-.illus .ema-dl { stroke: var(--m-bcov); stroke-width: 2; }
-.findings { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
-.findings-col { background: var(--surface); border-radius: 14px; padding: 14px 16px; }
-.findings-head { font-size: 13px; font-weight: 600; margin-bottom: 8px; display: flex; align-items: center; gap: 6px; }
-.findings-head.up::before { content: "↑"; color: var(--accent); font-weight: 700; }
-.findings-head.down::before { content: "↓"; color: var(--text-2); font-weight: 700; }
-.findings li { font-size: 14px; line-height: 1.35; padding: 6px 0; border-top: 1px solid var(--line); }
-.findings li:first-child { border-top: 0; }
-.findings li span { display: block; font-size: 12px; color: var(--text-2); margin-top: 2px; }
-.project-text .project-role { font-size: 15px; margin-top: 16px; }
-.project-role strong { color: var(--text); }
-@media (max-width: 480px) { .findings { grid-template-columns: 1fr; } }
-
-
-/* EMA illustration */
-.ema-illus .ln-b, .ema-illus .ln-a { fill: none; stroke-width: 2.2; stroke-linecap: round; }
-.ema-illus .ln-b { stroke: var(--m-bcov); }
-.ema-illus .ln-a { stroke: var(--m-fiml); }
-.ema-illus .avg { stroke-width: 1.4; stroke-dasharray: 5 5; }
-.ema-illus .avg-b { stroke: var(--m-bcov); opacity: .6; }
-.ema-illus .avg-a { stroke: var(--m-fiml); opacity: .8; }
-.ema-illus .ev { stroke: var(--bg-alt); stroke-width: 2; }
-.ema-illus .ev-b { fill: var(--m-bcov); }
-.ema-illus .ev-a { fill: var(--m-fiml); }
-.ema-illus .evlab { fill: var(--text); font-size: 11px; font-weight: 600; font-family: var(--font); }
-.ema-illus .brk { fill: none; stroke: var(--text-2); stroke-width: 1.2; }
-.ema-illus .brk-lab { fill: var(--text-2); font-weight: 500; }
-.findings-col p { font-size: 14px; line-height: 1.45; color: var(--text); margin: 0; }
+/* EMA figure: animated three-step explainer (built in script.js) */
+.ema-stage { aspect-ratio: 560 / 320; }
+.ema .ema-c { fill: var(--m-breg); transition: fill .5s; }
+.ema .ema-c.f { fill: var(--m-bcov); }
+.ema .ema-pt { fill: var(--m-fiml); stroke: var(--bg-alt); stroke-width: 1.5; transition: fill .5s; }
+.ema .ema-pt.f { fill: var(--m-bcov); }
+.ema .ema-stick { stroke: var(--m-fiml); stroke-width: 1.2; }
+.ema .ema-mean { stroke: var(--m-bcov); stroke-width: 2.4; stroke-linecap: round; }
+.ema .ema-leader { stroke: var(--m-bcov); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.ema .ema-other { fill: var(--m-breg); }
+.ema .ema-fdot { fill: var(--m-bcov); stroke: var(--bg-alt); stroke-width: 2; }
+.ema .ema-axis { stroke: var(--line); stroke-width: 1; }
+.ema .ema-hdr { fill: var(--text-2); font-size: 12px; font-weight: 600; font-family: var(--font); }
+.ema-steps { display: flex; gap: 12px; align-items: center; margin-top: 10px; min-height: 3.4em; }
+.ema-dots { display: flex; gap: 5px; flex: none; }
+.ema-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--m-breg); transition: background .3s; }
+.ema-dots i.on { background: var(--m-bcov); }
+.ema-cap { flex: 1; margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--text-2); }
+.ema-replay { flex: none; font: inherit; font-size: 12px; color: var(--text); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.ema-replay:hover { border-color: var(--text-2); }
+.ema-replay:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ema-legend { display: grid; gap: 5px; margin-top: 10px; font-size: 12px; line-height: 1.35; color: var(--text-2); opacity: 0; transition: opacity .6s; }
+.ema-legend.on { opacity: 1; }
+.ema-legend div { display: flex; gap: 8px; align-items: flex-start; }
+.ema-legend b { color: var(--text); font-weight: 600; }
+.ema-k { flex: none; display: inline-block; width: 16px; height: 10px; margin-top: 3px; }
+.ema-k-line { height: 0; border-top: 2.4px solid var(--m-bcov); margin-top: 7px; }
+.ema-k-stick { background: linear-gradient(var(--m-fiml), var(--m-fiml)) center / 1.5px 100% no-repeat; }
+.ema-k-dot { background: radial-gradient(circle, var(--m-bcov) 3.5px, transparent 4px) 75% 50% / 10px 10px no-repeat, radial-gradient(circle, var(--m-breg) 2.5px, transparent 3px) 0 50% / 8px 10px repeat-x; }
+@media (max-width: 480px) { .chart.ema .tick, .chart .ema-hdr { font-size: 19px; } }
+@media (prefers-reduced-motion: reduce) { .ema, .ema * { transition: none !important; } }
